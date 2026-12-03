@@ -1,0 +1,589 @@
+:root {
+  --accent: #842d27;
+  --accent-dark: #67201c;
+  --ink: #842d27;
+  --paper: #eee2de;
+  --gold: #d1a65a;
+}
+body {
+  background: #eee2de;
+  color: var(--ink);
+}
+.page { background: #eee2de; }
+@media (min-width: 641px) {
+  body {
+    background: radial-gradient(ellipse at center, #68504d 0%, #3b2d2c 100%);
+  }
+  .book-wrapper {
+    filter: drop-shadow(0 18px 34px rgba(24, 10, 10, .32));
+  }
+}
+.guest-block {
+  top: 60.5%;
+  left: 17%;
+  width: 66%;
+  height: 5.5%;
+}
+.guest-name {
+  color: #842d27;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  text-shadow: none;
+}
+.page-hit {
+  position: absolute;
+  z-index: 8;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.page-hit:focus-visible {
+  outline: 3px solid #f8efe9;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #842d27;
+}
+.page-hit--maps { left: 32%; top: 90.3%; width: 36%; height: 5.2%; }
+.page-hit--rsvp-wishes { left: 32%; top: 51.1%; width: 36%; height: 5.4%; }
+.page-hit--gift-open { left: 24%; top: 12%; width: 52%; height: 8%; }
+.page-hit--copy-one { left: 30%; top: 52.5%; width: 40%; height: 5.4%; }
+.page-hit--copy-two { left: 30%; top: 77.1%; width: 40%; height: 5.4%; }
+.page-hit:hover { background: rgba(255, 255, 255, .04); }
+.gallery-col-mask {
+  position: absolute;
+  left: 66.2%;
+  top: 14.5%;
+  width: 26.8%;
+  height: 55.8%;
+  background: #eadfda;
+  z-index: 4;
+  pointer-events: none;
+}
+.gallery-grid--mon-cherie {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 6;
+}
+.gallery-grid--mon-cherie .gallery-photo {
+  position: absolute;
+  border-radius: 10px;
+  border: 0;
+  background: #eadfda;
+  box-shadow: 0 2px 8px rgba(40, 16, 12, .14);
+  backface-visibility: hidden;
+}
+.gallery-grid--mon-cherie .gallery-photo:nth-child(1) { left: 7.50%; top: 25.62%; width: 25.83%; height: 14.48%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(2) { left: 37.04%; top: 25.62%; width: 25.93%; height: 14.48%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(3) { left: 66.67%; top: 14.90%; width: 25.83%; height: 26.30%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(4) { left: 7.50%; top: 48.07%; width: 25.83%; height: 21.61%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(5) { left: 37.13%; top: 55.26%; width: 25.83%; height: 14.43%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(6) { left: 66.67%; top: 43.39%; width: 25.83%; height: 26.30%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(1) img { object-position: 50% 45%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(2) img { object-position: 48% 42%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(3) img { object-position: 50% 32%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(4) img { object-position: 50% 35%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(5) img { object-position: 50% 38%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(6) img { object-position: 50% 35%; transform: none; }
+.gallery-grid--mon-cherie .gallery-photo:hover { transform: scale(1.03); }
+
+/* Non-destructive couple name overlays matched to each page artwork */
+.page-name {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.page-name--cover {
+  left: 11%;
+  top: 73.1%;
+  width: 78%;
+  height: 8.1%;
+  background: #eadfda;
+  color: #822c26;
+  font-family: 'Sacramento', 'Hatter', cursive;
+  font-size: 46px;
+}
+.page-name--opening {
+  left: 10%;
+  top: 68.7%;
+  width: 80%;
+  height: 8.4%;
+  background: #812c24;
+  color: #f1ebe8;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 42px;
+}
+.page-name--monogram {
+  left: 41%;
+  top: 25.0%;
+  width: 18%;
+  height: 10.0%;
+  background: #e9ded9;
+  color: #822c26;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 44px;
+}
+.page-name--monogram .monogram-first {
+  transform: translate(3px, -9px);
+}
+.page-name--monogram .monogram-second {
+  transform: translate(-3px, 11px);
+}
+.page-name--groom {
+  left: 46.5%;
+  top: 30.6%;
+  width: 45%;
+  height: 5.2%;
+  background: #812c24;
+  color: #f5ebe8;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 24px;
+}
+.page-name--bride {
+  left: 9.5%;
+  top: 63.8%;
+  width: 44.5%;
+  height: 5.2%;
+  background: #812c24;
+  color: #f5ebe8;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 22px;
+}
+.page-name--groom-parents {
+  left: 46.5%;
+  top: 36.2%;
+  width: 45%;
+  height: 6.2%;
+  background: #812c24;
+  color: #f5ebe8;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: normal;
+  padding: 0 4px;
+}
+.page-name--bride-parents {
+  left: 9.5%;
+  top: 70.3%;
+  width: 44.5%;
+  height: 6.2%;
+  background: #812c24;
+  color: #f5ebe8;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: normal;
+  padding: 0 4px;
+}
+.page-name--gift-num-one {
+  left: 22%;
+  top: 41.9%;
+  width: 56%;
+  height: 3.4%;
+  background: #ebe0dd;
+  color: #8d302f;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+.page-name--gift-one {
+  left: 22%;
+  top: 46.2%;
+  width: 56%;
+  height: 4.8%;
+  background: #ebe0dd;
+  color: #8d302f;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 21px;
+}
+.page-name--gift-num-two {
+  left: 22%;
+  top: 66.6%;
+  width: 56%;
+  height: 3.4%;
+  background: #eadfda;
+  color: #8d302f;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+.page-name--gift-two {
+  left: 22%;
+  top: 70.7%;
+  width: 56%;
+  height: 4.8%;
+  background: #eadfda;
+  color: #8d302f;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 21px;
+}
+.page-name--closing {
+  left: 9%;
+  top: 43.3%;
+  width: 82%;
+  height: 9.2%;
+  background: #812c24;
+  color: #f7ece8;
+  font-family: 'Sacramento', 'Hatter', cursive;
+  font-size: 48px;
+}
+.page-name--closing-date {
+  left: 15%;
+  top: 17.0%;
+  width: 70%;
+  height: 4.5%;
+  background: #812c24;
+  color: #f7ece8;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 27px;
+  letter-spacing: 0.04em;
+}
+.page-mask--closing-credit {
+  position: absolute;
+  z-index: 3;
+  left: 38%;
+  top: 91.2%;
+  width: 24%;
+  height: 7.2%;
+  background: #812c24;
+  pointer-events: none;
+}
+
+/* Couple photo overlays fitted inside the vintage frames on Pages 1 & 2 */
+.page-photo {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #8a8a8e;
+  backface-visibility: hidden;
+  outline: 1px solid transparent;
+}
+.page-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 6px rgba(40, 20, 10, .22);
+  pointer-events: none;
+}
+.page-photo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.page-photo-img--groom {
+  object-position: 50% 18%;
+}
+.page-photo-img--bride {
+  object-position: 50% 15%;
+}
+.page-photo-img--cover-one {
+  object-position: 48% 35%;
+}
+.page-photo-img--cover-two {
+  object-position: 50% 42%;
+}
+.page-photo--cover-groom {
+  left: 16.57%;
+  top: 29.01%;
+  width: 27.41%;
+  height: 20.89%;
+  transform: rotate(-4.65deg);
+}
+.page-photo--cover-bride {
+  left: 55.46%;
+  top: 29.01%;
+  width: 27.59%;
+  height: 21.04%;
+  transform: rotate(3.6deg);
+}
+.page-photo--opening-groom {
+  left: 15.28%;
+  top: 39.32%;
+  width: 29.07%;
+  height: 22.19%;
+  transform: rotate(-4.7deg);
+}
+.page-photo--opening-bride {
+  left: 56.67%;
+  top: 39.32%;
+  width: 29.26%;
+  height: 22.34%;
+  transform: rotate(3.5deg);
+}
+.page-photo--profile-groom {
+  left: 18.33%;
+  top: 27.55%;
+  width: 25.00%;
+  height: 18.75%;
+}
+.page-photo--profile-bride {
+  left: 58.61%;
+  top: 60.47%;
+  width: 25.37%;
+  height: 19.27%;
+}
+.page-photo-img--profile-groom {
+  object-position: 50% 25%;
+}
+.page-photo-img--profile-bride {
+  object-position: 50% 25%;
+}
+
+/* Page 5 (Wedding Details) non-destructive text overlays */
+.page-detail {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #eadfda;
+  color: #111111;
+  line-height: 1.1;
+  pointer-events: none;
+  user-select: none;
+}
+.page-detail--month {
+  left: 30%;
+  top: 21.4%;
+  width: 40%;
+  height: 5.2%;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 32px;
+}
+.page-detail--day {
+  left: 17.5%;
+  top: 28.8%;
+  width: 20%;
+  height: 4.2%;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 23px;
+}
+.page-detail--date {
+  left: 43%;
+  top: 27.6%;
+  width: 15%;
+  height: 6.2%;
+  color: #822c26;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 36px;
+}
+.page-detail--year {
+  left: 63.8%;
+  top: 28.8%;
+  width: 19.5%;
+  height: 4.2%;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 24px;
+}
+.page-detail--akad-time {
+  left: 25%;
+  top: 46.2%;
+  width: 50%;
+  height: 3.4%;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 19px;
+}
+.page-detail--resepsi-time {
+  left: 20%;
+  top: 69.3%;
+  width: 60%;
+  height: 3.6%;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 19px;
+}
+.page-detail--location {
+  left: 6%;
+  top: 74.2%;
+  width: 88%;
+  height: 15.6%;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 4px;
+  font-family: 'Dekko', cursive, sans-serif;
+}
+.page-detail-venue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.page-detail-pin {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: #111111;
+}
+.page-detail-address {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.32;
+  color: #1a1a1a;
+}
+
+/* Unified RSVP & Wishes modal tabs */
+.modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 18px 26px 0;
+  padding: 5px;
+  border-radius: 999px;
+  background: #f6ebe9;
+}
+.modal-tab {
+  min-height: 38px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #6d1215;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.modal-tab:hover:not(.is-active) {
+  background: rgba(109, 18, 21, .08);
+}
+.modal-tab.is-active {
+  background: #6d1215;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(109, 18, 21, .24);
+}
+@media (max-width: 640px) {
+  .modal-tabs {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+}
+
+/* Page 8: Dedicated Wishes Wall */
+.page--wishes-wall {
+  background: #812c24;
+}
+.wishes-wall-card {
+  position: absolute;
+  inset: 26px 22px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  background: #f6ece8;
+  border: 2px solid #d7bfb8;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 10px 26px rgba(34, 8, 6, .24),
+    inset 0 0 0 4px #f6ece8,
+    inset 0 0 0 5.5px rgba(132, 45, 39, .26);
+}
+.wishes-wall-header {
+  flex: 0 0 auto;
+  padding: 20px 20px 14px;
+  text-align: center;
+  border-bottom: 1px solid #e6d4ce;
+}
+.wishes-wall-eyebrow {
+  margin: 0 0 4px;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: #842d27;
+}
+.wishes-wall-title {
+  margin: 0;
+  font-family: 'Hatter', 'Dekko', cursive;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 400;
+  color: #842d27;
+}
+.wishes-wall-subtitle {
+  margin: 5px 0 0;
+  font-family: 'Dekko', cursive, sans-serif;
+  font-size: 13px;
+  color: #7a4d48;
+}
+.wishes-wall-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 45, 39, .35) transparent;
+}
+.wishes-wall-body::-webkit-scrollbar {
+  width: 6px;
+}
+.wishes-wall-body::-webkit-scrollbar-thumb {
+  background: rgba(132, 45, 39, .35);
+  border-radius: 999px;
+}
+.wishes-wall-list {
+  display: grid;
+  gap: 10px;
+}
+.wishes-wall-list .wish-item {
+  padding: 10px 13px;
+  background: #ffffff;
+  border: 1px solid #ecd9d4;
+  border-left: 3.5px solid #842d27;
+  border-radius: 11px;
+}
+.wishes-wall-list .wish-item strong {
+  font-size: 15px;
+}
+.wishes-wall-list .wish-item p {
+  font-size: 14px;
+  margin: 3px 0 5px;
+}
+.wishes-wall-list .wish-item time {
+  font-size: 11px;
+}
+.wishes-wall-more {
+  min-height: 36px;
+  font-size: 14px;
+  padding: 7px 16px;
+  margin-top: 10px;
+}
+.wishes-wall-footer {
+  flex: 0 0 auto;
+  padding: 12px 16px 14px;
+  border-top: 1px solid #e6d4ce;
+  background: #f0e2dc;
+}
+.wishes-wall-cta {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 15px;
+  background: #842d27;
+}
+.wishes-wall-cta:hover {
+  background: #67201c;
+}
