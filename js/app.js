@@ -864,8 +864,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (countEl) {
           countEl.textContent = data.total > 0
-            ? `${data.total} doa & ucapan untuk Rizki & Ridwan`
-            : 'Ucapan hangat untuk Rizki & Ridwan';
+            ? `${data.total} doa & ucapan untuk Kiki & Ridwan`
+            : 'Ucapan hangat untuk Kiki & Ridwan';
         }
         if (loadMoreBtn) {
           loadMoreBtn.hidden = offset + data.data.length >= data.total;
