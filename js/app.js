@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const BASE_PATH = detectBasePath();
   let mapsUrl = '';
   let mapsUrl2 = '';
-  let coupleShort = 'Rizki & Ridwan';
+  let coupleShort = 'Kiki & Ridwan';
 
   const appPath = (path) => `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
   const isMobile = () => window.innerWidth <= 640;
