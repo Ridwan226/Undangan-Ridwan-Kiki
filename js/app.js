@@ -459,13 +459,37 @@ document.addEventListener('DOMContentLoaded', () => {
   prepareNearbyPages();
   loadSiteConfiguration();
 
-  const params = new URLSearchParams(window.location.search);
-  const invitedGuest = (params.get('to') || params.get('address') || '').trim();
+  function extractInvitedGuest(search) {
+    const match = search.match(/(?:^|[?&])(?:to|address)=([\s\S]*)/i);
+    if (match) {
+      let raw = match[1];
+      const nextParamIndex = raw.search(/&[a-zA-Z][a-zA-Z0-9_-]*=/);
+      if (nextParamIndex !== -1) {
+        raw = raw.slice(0, nextParamIndex);
+      }
+      const plusToSpace = raw.replace(/\+/g, ' ');
+      try {
+        return decodeURIComponent(plusToSpace).replace(/\s+/g, ' ').trim();
+      } catch (_) {
+        return plusToSpace.replace(/\s+/g, ' ').trim();
+      }
+    }
+    const params = new URLSearchParams(search);
+    return (params.get('to') || params.get('address') || '').replace(/\s+/g, ' ').trim();
+  }
+
+  const invitedGuest = extractInvitedGuest(window.location.search);
   if (invitedGuest) {
     const guestName = document.getElementById('guest-name-target');
     if (guestName) {
       guestName.textContent = invitedGuest;
-      guestName.style.fontSize = invitedGuest.length > 70 ? '15px' : invitedGuest.length > 40 ? '19px' : '23px';
+      guestName.style.fontSize = invitedGuest.length > 55
+        ? '15px'
+        : invitedGuest.length > 32
+          ? '18px'
+          : invitedGuest.length > 22
+            ? '20px'
+            : '23px';
     }
   }
 
@@ -664,11 +688,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageWishesCount = document.getElementById('page-wishes-count');
     const pageLoadMoreButton = document.getElementById('btn-page-load-more');
     const pageWriteWishButton = document.getElementById('btn-page-write-wish');
+    const defaultGuestName = invitedGuest ? invitedGuest.slice(0, 100) : '';
     let wishesOffset = 0;
     let pageWishesOffset = 0;
 
-    rsvpNameInput.value = '';
-    wishNameInput.value = '';
+    rsvpNameInput.value = defaultGuestName;
+    wishNameInput.value = defaultGuestName;
 
     function resetFeedback(element) {
       element.textContent = '';
@@ -686,7 +711,7 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.scrollTop = 0;
       if (isWishes) {
         loadWishes(false);
-        wishNameInput.focus({ preventScroll: true });
+        (wishNameInput.value.trim() ? wishMessageInput : wishNameInput).focus({ preventScroll: true });
       } else {
         rsvpNameInput.focus({ preventScroll: true });
       }
@@ -695,6 +720,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function open(initialTab = 'rsvp') {
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
+      if (!rsvpNameInput.value.trim()) rsvpNameInput.value = defaultGuestName;
+      if (!wishNameInput.value.trim()) wishNameInput.value = defaultGuestName;
       resetFeedback(rsvpFormMessage);
       resetFeedback(wishFormMessage);
       selectTab(initialTab);
@@ -762,10 +789,10 @@ document.addEventListener('DOMContentLoaded', () => {
         await postToGoogleSheet(payload, 'Gagal mengirim RSVP.');
         rsvpFormMessage.textContent = 'Terima kasih, konfirmasi kehadiran Anda sudah tersimpan.';
         rsvpForm.reset();
-        rsvpNameInput.value = '';
+        rsvpNameInput.value = defaultGuestName;
         guestCountField.hidden = true;
         guestCount.disabled = true;
-        if (!wishNameInput.value.trim()) wishNameInput.value = guestName;
+        if (!wishNameInput.value.trim()) wishNameInput.value = guestName || defaultGuestName;
       } catch (error) {
         rsvpFormMessage.textContent = error.message;
         rsvpFormMessage.classList.add('error');
@@ -792,7 +819,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 'Gagal mengirim ucapan.');
         wishFormMessage.textContent = 'Terima kasih, doa dan ucapan Anda sudah tersimpan.';
         wishForm.reset();
-        wishNameInput.value = '';
+        wishNameInput.value = defaultGuestName;
         loadWishes(false);
         loadPageWishes(false);
       } catch (error) {
