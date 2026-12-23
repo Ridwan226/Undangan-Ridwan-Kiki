@@ -1,5 +1,6 @@
 const SHEET_RSVP = 'RSVP';
 const SHEET_WISHES = 'Wishes';
+const SHEET_VISITS = 'Pengunjung';
 const TIMEZONE = 'Asia/Jakarta';
 
 function getOrCreateSheet_(ss, name, headers) {
@@ -119,6 +120,15 @@ function doPost(e) {
 
       const sheet = getOrCreateSheet_(ss, SHEET_WISHES, ['created_at', 'Nama', 'Doa & Ucapan']);
       sheet.appendRow([new Date().toISOString(), name, message]);
+      return jsonResponse_({ ok: true });
+    }
+
+    if (action === 'visit') {
+      const name = sanitizeCell_(payload.name, 100) || 'Tamu Undangan';
+      const timestamp = Utilities.formatDate(new Date(), TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
+      const sheet = getOrCreateSheet_(ss, SHEET_VISITS, ['No', 'Nama', 'Tanggal Akses (WIB)']);
+      const nextNo = Math.max(sheet.getLastRow(), 1);
+      sheet.appendRow([nextNo, name, timestamp]);
       return jsonResponse_({ ok: true });
     }
 

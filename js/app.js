@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const TOTAL_PAGES = document.querySelectorAll('#book .page').length;
   const WISHES_LIMIT = 8;
   // Tempel Web App URL dari Google Apps Script di sini setelah deploy:
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyS7y3t5Hvy7vC3v0OtVn1Y946o_b_HfqyxHtqWjYgdB866fk12hL7TnRgyWBF8semHkQ/exec';
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxuwvb03uCSmeWmbw8P52xb5XVKRkZNLO-jv5OmuHgY4fqG3nHjy7As55P1Janb4ma_1g/exec';
   const BASE_PATH = detectBasePath();
   let mapsUrl = '';
   let mapsUrl2 = '';
@@ -492,6 +492,26 @@ document.addEventListener('DOMContentLoaded', () => {
             : '23px';
     }
   }
+
+  function trackGuestVisit(guestName) {
+    const endpoint = GOOGLE_SCRIPT_URL.trim();
+    if (!endpoint) return;
+    const visitorName = guestName || 'Tamu Undangan';
+    const sessionKey = `undangan_visit_logged:${visitorName.toLowerCase()}`;
+    try {
+      if (window.sessionStorage.getItem(sessionKey)) return;
+      window.sessionStorage.setItem(sessionKey, '1');
+    } catch (_) {}
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'visit', name: visitorName }),
+      keepalive: true,
+    }).catch(() => {});
+  }
+
+  trackGuestVisit(invitedGuest);
 
   document.addEventListener('click', (event) => {
     const igTarget = event.target.closest('.page-ig-btn');
