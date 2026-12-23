@@ -86,7 +86,7 @@ body {
 .gallery-grid--mon-cherie .gallery-photo:nth-child(6) { left: 66.67%; top: 43.39%; width: 25.83%; height: 26.30%; }
 .gallery-grid--mon-cherie .gallery-photo:nth-child(1) img { object-position: 50% 45%; }
 .gallery-grid--mon-cherie .gallery-photo:nth-child(2) img { object-position: 48% 42%; }
-.gallery-grid--mon-cherie .gallery-photo:nth-child(3) img { object-position: 50% 32%; }
+.gallery-grid--mon-cherie .gallery-photo:nth-child(3) img { object-position: 35% 45%; }
 .gallery-grid--mon-cherie .gallery-photo:nth-child(4) img { object-position: 50% 35%; }
 .gallery-grid--mon-cherie .gallery-photo:nth-child(5) img { object-position: 50% 38%; }
 .gallery-grid--mon-cherie .gallery-photo:nth-child(6) img { object-position: 50% 35%; transform: none; }
