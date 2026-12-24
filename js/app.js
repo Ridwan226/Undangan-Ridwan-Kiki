@@ -47,13 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
     startPage,
     mobileScrollSupport: false,
     flippingTime: prefersReducedMotion ? 120 : 700,
-    useMouseEvents: true,
+    useMouseEvents: false,
     swipeDistance: 30,
     clickEventForward: true,
     disableFlipByClick: true,
     drawShadow: !mobilePerformanceMode,
     maxShadowOpacity: .28,
-    showPageCorners: !mobilePerformanceMode,
+    showPageCorners: false,
   });
 
   pageFlip.loadFromHTML(document.querySelectorAll('#book .page'));
